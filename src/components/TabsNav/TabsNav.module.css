@@ -1,0 +1,58 @@
+/* :root {
+  --bg: #f5ffd7;
+  --text: #49543a;
+  --track: #7ea04a;
+  --highlight: #e8ff6a;
+} */
+
+.tabsWrap {
+  position: relative;
+  padding: 10px 60px 22px;
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.tabs {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0 6px;
+}
+
+.tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 6px 6px 14px;
+  font: 500 15px/1 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #49543a;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.isActive {
+  opacity: 1;
+}
+
+.tabsTrack {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 20px;
+  height: 4px;
+  background: #7ea04a;
+  border-radius: 999px;
+  opacity: 0.7;
+}
+
+.tabsIndicator {
+  position: absolute;
+  bottom: 20px;
+  height: 4px;
+  background: #e8ff6a;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(126, 160, 74, 0.35) inset;
+  transition: left 0.25s ease, width 0.25s ease;
+  pointer-events: none;
+}

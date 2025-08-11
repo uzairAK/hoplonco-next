@@ -1,0 +1,88 @@
+/* components/TechnologiesGrid.module.css */
+/* :root {
+  --bg-top: #f3ffd3;
+  --bg-bottom: #f9ffe9;
+  --ring: rgba(0,0,0,.08);
+  --drop: rgba(0,0,0,.18);
+  --glow: rgba(128, 170, 70, .18);
+  --text: #2d2f28;
+} */
+
+.gridWrap {
+  /* background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)); */
+  padding: 48px 16px 72px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.grid {
+  --size: 110px;
+  --gap: 70px;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size), 1fr));
+  gap: var(--gap);
+  align-items: start;
+  justify-items: center;
+}
+
+/* scatter offsets */
+.scatter .card:nth-child(1){ transform: translate(-20px,  20px) rotate(-2deg) scale(.98); }
+.scatter .card:nth-child(2){ transform: translate( 10px, -20px) rotate(.5deg) scale(1.02); }
+.scatter .card:nth-child(3){ transform: translate( 20px,  30px) rotate(-1deg); }
+.scatter .card:nth-child(4){ transform: translate(-30px, -20px) rotate(.8deg); }
+.scatter .card:nth-child(5){ transform: translate( 25px,  18px) rotate(-.6deg); }
+.scatter .card:nth-child(6){ transform: translate(-25px, -26px) rotate(.6deg) scale(1.01); }
+
+/* card styles */
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) !important;
+}
+
+.badge {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.08) inset,
+    0 10px 18px rgba(0,0,0,.18),
+    0 40px 60px -30px rgba(128, 170, 70, .18);
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.card:hover .badge {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.08) inset,
+    0 16px 26px rgba(0,0,0,.22),
+    0 60px 90px -40px rgba(128,170,70,.28);
+  filter: saturate(1.05);
+}
+
+.caption {
+  font: 500 14px/1.1 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #3a3d33;
+  opacity: 0.9;
+}

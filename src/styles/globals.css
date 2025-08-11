@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-epilogue);
+  --color-primary: #D8FF36;
+  --color-regal-blue: #243c5a; 
+  /* --font-mono: var(--font-geist-mono); */
+}
+
+@theme {
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+}
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0) };
+    50% { transform: translateY(-10px) };
+  }
+}
+@theme {
+  --animate-marqueeY: marqueeY var(--marquee-duration,30s) linear infinite;
+  --animate-marqueeYReverse: marqueeY var(--marquee-duration,30s) linear infinite reverse;
+  @keyframes marqueeY {
+    0% { transform: translateY(0) };
+    100% { transform: translateY(-50%) };
+  }
+}
+@theme {
+  --animate-marqueeX: marqueeX var(--marquee-duration,20s) linear infinite;
+  --animate-marqueeXReverse: marqueeX var(--marquee-duration,21s) linear infinite reverse;
+  @keyframes marqueeX {
+    0% { transform: translateX(0) };
+    50% { transform: translateX(-50%) };
+    100% { transform: translateX(0) }
+  }
+}
+@theme {
+  --animate-marqueeLTR: marqueeLTR 5s linear infinite;
+  --animate-marqueeRTL: marqueeRTL 5s linear infinite;
+  @keyframes marqueeLTR {
+    0% { transform: translateX(-10%) };
+    100% { transform: translateX(10%) };
+  }
+  @keyframes marqueeRTL {
+    0% { transform: translateX(10%) };
+    100% { transform: translateX(-10%) };
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  /* background: var(--background); */
+  /* color: var(--foreground); */
+  /* font-family: "Eplilogue", Helvetica, sans-serif; */
+}
+
+.center {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+@layer utilities {
+  .marquee { display: inline-flex; width: max-content; }
+
+  .animate-marquee {
+    animation: marquee var(--duration, 22s) linear infinite;
+  }
+  .animate-marquee-reverse {
+    animation: marquee-reverse var(--duration, 22s) linear infinite;
+  }
+
+  @keyframes marquee {
+    0%   { transform: translateX(0%); }
+    100% { transform: translateX(-50%); } /* exactly one duplicate's width */
+  }
+  @keyframes marquee-reverse {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee, .animate-marquee-reverse { animation: none; transform: none; }
+  }
+}

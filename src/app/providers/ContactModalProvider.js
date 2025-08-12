@@ -30,6 +30,8 @@ export default function ContactModalProvider({ children }) {
 }
 
 function ContactModal({ isOpen, onClose }) {
+  const [submitting, setSubmitting] = React.useState(false);
+  const [error, setError] = React.useState(null);
   useEffect(() => {
     const handler = (e) => e.key === 'Escape' && onClose();
     if (isOpen) window.addEventListener('keydown', handler);
@@ -38,14 +40,31 @@ function ContactModal({ isOpen, onClose }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    // Optional: POST to API route
-    await fetch('/api/send', { 
-      method: 'POST',
-      headers: { "Content-Type": "application/json" },
-      body: formData 
-    });
-    onClose();
+    setSubmitting(true);
+    setError(null);
+    // const formData = new FormData(e.currentTarget);
+    // // Optional: POST to API route
+    // await fetch('/contact/send', { 
+    //   method: 'POST',
+    //   // headers: { "Content-Type": "application/json" },
+    //   body: formData 
+    // });
+    // onClose();
+    const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
+
+    try {
+      const res = await fetch('/contact/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('Failed to send');
+      onClose();
+    } catch (err) {
+      setError(err.message || 'Something went wrong');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -92,14 +111,14 @@ function ContactModal({ isOpen, onClose }) {
 Their vision and commitment inspire us to continuously improve and provide top-quality solutions. 
             </h2>
             <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-                <div className="flex gap-6">
+                <div className="flex flex-col lg:flex-row flex-wrap gap-6">
                     <div>
                         {/* <label className="mb-1 block text-sm font-medium">Name</label> */}
                         <input name="name" type="text" placeholder="Enter your name" className="min-w-md w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
                     </div>
                     <div>
                         {/* <label className="mb-1 block text-sm font-medium">Name</label> */}
-                        <input name="email" type="email" placeholder="Enter your name" className="min-w-md w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
+                        <input name="email" type="email" placeholder="Enter your email" className="min-w-md w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
                     </div>
                     <div>
                         {/* <label className="mb-1 block text-sm font-medium">Name</label> */}
@@ -107,8 +126,8 @@ Their vision and commitment inspire us to continuously improve and provide top-q
                     </div>
 
                 </div>
-            <button type="submit" className="w-full rounded bg-black px-8 py-4 my-4 text-white font-medium text-xl bg-black rounded-full transition-opacity hover:opacity-90">
-                Submit
+            <button type="submit" disabled={submitting} className="w-full rounded bg-black px-8 py-4 my-4 text-white font-medium text-xl bg-black rounded-full transition-opacity hover:opacity-90">
+                {submitting ? 'Sending…' : 'Submit'}
             </button>
             </form>
         </div>

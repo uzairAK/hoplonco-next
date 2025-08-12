@@ -207,7 +207,7 @@ export default function ProjectsCarousel() {
               "
             >
               <div
-                className={`h-[600px] w-full relative rounded-4xl overflow-hidden shadow
+                className={`h-[300px] md:h-[500px] w-full relative rounded-4xl overflow-hidden shadow
                   ${i === index ? "scale-100" : "scale-[1] opacity-95"}`}
               >
                 <Image

@@ -68,7 +68,7 @@ export default function WebsiteDevelopmentSection() {
                 <span className="text-[#989898] text-[14px] border-1 p-3 m-4 px-8 border-dashed rounded-full border-primary">We provide quality services</span>
 
             </div>
-            <h1 className="text-white font-[700] text-4xl md:text-7xl max-w-[800px] text-center leading-tight my-6">Our Website development Service Deliverables</h1>
+            <h1 className="text-white font-[700] text-4xl md:text-7xl max-w-[1100px] text-center leading-tight my-6">Our Website development Service Deliverables</h1>
             <h2 className="text-[#979595] text-center max-w-[800px] font-[300] text-[20px]">
                 We deliver effective, efficient & innovative digital services.
             </h2>

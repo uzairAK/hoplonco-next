@@ -7,6 +7,7 @@ import CustomShapeCard from "./CustomShapeCard";
 import EclipseSection from "./EclipseSection";
 import CodingIcon from '../../public/coding.svg';
 import { useContactModal } from "@/app/providers/ContactModalProvider";
+import CtnButtons from "./CtnButtons";
 
 export default function OtherServicesSection() {
       const { open } = useContactModal();
@@ -29,30 +30,21 @@ export default function OtherServicesSection() {
                     We provide bespoke solutions that bridge the gap between commercial possibilities and creative resolution, while delivering effectiveness for our clients.
                 </h2>
                 <div className="my-5">
-                    <div className="flex gap-2 flex-wrap">
+                    <div className="hidden md:flex gap-2 flex-wrap">
                         <CustomShapeCard icon={CodingIcon.src}
                         title={<>Social Media <br/>Marketing</>} />
                         <CustomShapeCard icon={CodingIcon.src} title={<>UX/UI <br/> Design</>} />
                         <CustomShapeCard icon={CodingIcon.src} title={<>Mobile App <br/>Development</>} />
                         <CustomShapeCard icon={CodingIcon.src} title={<>Digital Marketing <br/>Strategy</>} />
                     </div>
+                    <div className="inline-flex md:hidden gap-2 flex-wrap justify-center h-144 flex-col animate-marquee">
+                        <CustomShapeCard icon={CodingIcon.src} title={<>Social Media <br/>Marketing</>} />
+                        <CustomShapeCard icon={CodingIcon.src} title={<>UX/UI <br/> Design</>} />
+                        <CustomShapeCard icon={CodingIcon.src} title={<>Mobile App <br/>Development</>} />
+                        <CustomShapeCard icon={CodingIcon.src} title={<>Digital Marketing <br/>Strategy</>} />
+                    </div>
                 </div>
-                <div className="hidden md:flex space-x-2 text-black font-medium my-10">
-                    <Link
-                        href="/contact"
-                        className="text-white border border-primary bg-black px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Talk To Our Expert
-                    </Link>
-                    <Link
-                        href="#"
-            onClick={open}
-                        className="text-black border border-primary bg-white px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Get a Quote
-                    </Link>
-
-                </div>
+                <CtnButtons />
                 <div className="my-10"></div>
 
             </section>

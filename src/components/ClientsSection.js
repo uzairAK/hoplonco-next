@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ClientsMarquee from "./ClientsMarquee";
 import { useContactModal } from "@/app/providers/ContactModalProvider";
+import CtnButtons from "./CtnButtons";
 
 const logos = [
   "/clients/logo-2.png",
@@ -28,7 +29,7 @@ export default function ClientsSection() {
     return (
         <section className="bg-white flex flex-col items-center items-center justify-center px-6 my-6">
             <div className="mt-0 my-4">
-                <span className="text-[#989898] text-[14px] border-1 p-3 m-4 px-md-8 border-dashed rounded-full">Trusted by Industry & Leaders Worldwide</span>
+                <span className="text-[#989898] text-[14px] border-1 p-3 px-md-8 border-dashed rounded-full">Trusted by Industry & Leaders Worldwide</span>
 
             </div>
             <h1 className="font-[700] text-4xl text-4xl md:text-7xl max-w-[1100px] text-center leading-tight my-6">Grateful for the Partnership with Our Esteemed Client</h1>
@@ -36,25 +37,10 @@ export default function ClientsSection() {
                 We are proud to partner with a valued client whose trust and collaboration drive us to deliver excellence.
                 Their vision and commitment inspire us to continuously improve and provide top-quality solutions.
             </h2>
-            <div className="my-10 w-screen">
+            <div className="my-10 w-full">
                 <ClientsMarquee logos={logos} speedSec={20} />
             </div>
-            <div className="hidden md:flex space-x-2 text-black font-medium my-10">
-                <Link
-                    href="/contact"
-                    className="text-white border border-black bg-black px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                >
-                    Talk To Our Expert
-                </Link>
-                <Link
-                    href="#"
-                    onClick={open}
-                    className="text-black border border-primary px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                >
-                    Get a Quote
-                </Link>
-
-            </div>
+            <CtnButtons />
 
         </section>
     );

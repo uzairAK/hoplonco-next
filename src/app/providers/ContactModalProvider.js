@@ -53,8 +53,9 @@ function ContactModal({ isOpen, onClose }) {
     const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
 
     try {
-      const res = await fetch('/contact/send', {
+      const res = await fetch('https://www.hoplonco.com/api/contact/send', {
         method: 'POST',
+        mode: 'cors',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
       });
@@ -89,7 +90,7 @@ function ContactModal({ isOpen, onClose }) {
       >
         <div className="relative">
           {/* <h2 className="text-lg font-semibold">Contact us</h2> */}
-          <div className="absolute right-32 space-x-2 flex">
+          <div className="absolute right-3 md:right-32 space-x-2 flex">
             <Link
             href="https://api.whatsapp.com/send/?phone=%2B971505452643&text&type=phone_number&app_absent=0"
             className="text-white bg-black border border-black px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition my-auto"
@@ -103,26 +104,26 @@ function ContactModal({ isOpen, onClose }) {
           </div>
         </div>
         <div className="flex flex-col items-center items-center justify-center px-6 mt-8">
-            <h1 className="text-black font-[700] text-[50px] w-full text-center leading-tight my-6">Get a FREE Consultation<br/>
+            <h1 className="text-black font-[700] text-4xl md:text-[50px] w-full text-center leading-tight my-6">Get a FREE Consultation<br/>
                 and Quote Now!
             </h1>
             <h2 className="text-[#888888] text-center w-full font-[300] text-[20px]">
                 We are proud to partner with a valued client whose trust and collaboration drive us to deliver excellence.<br/>
 Their vision and commitment inspire us to continuously improve and provide top-quality solutions. 
             </h2>
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+            <form className="mt-6 space-y-4 w-full" onSubmit={handleSubmit}>
                 <div className="flex flex-col lg:flex-row flex-wrap gap-6">
-                    <div>
+                    <div className='flex-1'>
                         {/* <label className="mb-1 block text-sm font-medium">Name</label> */}
-                        <input name="name" type="text" placeholder="Enter your name" className="min-w-md w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
+                        <input name="name" type="text" placeholder="Enter your name" className=" w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
                     </div>
-                    <div>
+                    <div className='flex-1'>
                         {/* <label className="mb-1 block text-sm font-medium">Name</label> */}
-                        <input name="email" type="email" placeholder="Enter your email" className="min-w-md w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
+                        <input name="email" type="email" placeholder="Enter your email" className=" w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
                     </div>
-                    <div>
+                    <div className='flex-1'>
                         {/* <label className="mb-1 block text-sm font-medium">Name</label> */}
-                        <input name="tel" type="text" placeholder="Enter your number" className="min-w-md w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
+                        <input name="tel" type="text" placeholder="Enter your number" className=" w-full rounded-full border border-gray-300 px-8 py-4 text-sm outline-none focus:ring-2 focus:ring-black/20 bg-[#F3F3F3]" required />
                     </div>
 
                 </div>

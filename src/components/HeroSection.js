@@ -2,12 +2,12 @@ import Image from "next/image";
 
 export default function HeroSection() {
     return (
-        <section className="relative bg-black text-white md:min-h-screen  items-center justify-center overflow-hidden">
+        <section className="relative bg-black text-white md:min-h-[400px] items-center justify-center overflow-hidden">
 
             {/* Headline Text (Behind All Images) */}
             {/* <div className="absolute z-0 top-1/5 text-center max-w-5xl">
         <h1 className="text-6xl md:text-8xl font-bold leading-[80px]"> */}
-        
+
             {/* <div className="absolute z-0 top-1/5 text-center max-w-5xl mt-5">
                 <h1 className="text-6xl md:text-8xl font-bold leading-[80px]">
                     Best Website
@@ -18,7 +18,7 @@ export default function HeroSection() {
                 </h1>
             </div> */}
 
-            <div className="relative z-10 flex flex-col md:flex-row justify-between w-full max-w-8xl mt-10 gap-2">
+            <div className="relative z-10 flex flex-col md:flex-row justify-between w-full max-w-8xl mt-0 gap-2">
                 <div className="absolute z-0 top-1/5 text-center w-full -mt-0 hidden md:block">
                     <h1 className="text-4xl md:text-7xl/[80px] lg:text-9xl/[111px] font-bold scale-[0.95]">
                         Best Website
@@ -40,13 +40,13 @@ export default function HeroSection() {
 
                     {/* City (partially covering bottom of statue) */}
                     <div className="relative w-[90%] md:w-[100%] mx-auto">
-                    <Image
-                        src="/statue.png"
-                        alt="VR Statue"
-                        width={912}
-                        height={802}
-                        className="mx-auto"
-                    />
+                        <Image
+                            src="/statue.png"
+                            alt="VR Statue"
+                            width={912}
+                            height={802}
+                            className="mx-auto"
+                        />
                         <Image
                             src="/city.png"
                             alt="Dubai City"
@@ -64,7 +64,7 @@ export default function HeroSection() {
                         Our Highly skilled Website designers and Web Developers in Dubai, UAE will help you grow Traffic, Leads, & Sales.
                     </p>
                 </div>
-                                <div className="absolute z-0 top-1/5 text-center w-full -mt-0 block md:hidden">
+                <div className="absolute z-0 top-1/5 text-center w-full -mt-0 block md:hidden">
                     <h1 className="text-4xl md:text-7xl/[80px] lg:text-9xl/[111px] font-bold scale-[0.95]">
                         Best Website
                         <span className="text-primary"> Design</span>
@@ -74,7 +74,7 @@ export default function HeroSection() {
                     </h1>
                 </div>
             </div>
-                
+
 
 
             {/* Optional: Gradient background */}

@@ -9,6 +9,7 @@ import EclipseSection from "./EclipseSection";
 import ProjectsProgressBanner from "./ProjectsProgressBanner";
 import ProjectsCarousel1 from "./ProjectsCarousel1";
 import { useContactModal } from "@/app/providers/ContactModalProvider";
+import CtnButtons from "./CtnButtons";
 
 export default function ProjectsSection() {
       const { open } = useContactModal();
@@ -37,23 +38,7 @@ export default function ProjectsSection() {
                         <img src="/image 23.png" style={{height: '100%', width: '100%', objectFit: 'cover'}} />
                     </div>
                 </div> */}
-                <div className="hidden md:flex space-x-2 text-black font-medium my-10">
-                    <Link
-                        href="/contact"
-                        className="text-white border border-primary bg-black px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Talk To Our Expert
-                    </Link>
-                    <Link
-                        href="#"
-            onClick={open}
-                        className="text-black border border-primary bg-white px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Get a Quote
-                    </Link>
-
-                </div>
-                <div className="my-10"></div>
+                <CtnButtons />
 
             </section>
         </EclipseSection>

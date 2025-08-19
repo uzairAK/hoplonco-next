@@ -56,3 +56,13 @@
   transition: left 0.25s ease, width 0.25s ease;
   pointer-events: none;
 }
+
+@media (max-width: 480px) {
+  .tabsWrap {
+    width: 400px;
+    overflow-x: auto;
+  }
+  .tabsTrack {
+    width: 600px;
+  }
+}

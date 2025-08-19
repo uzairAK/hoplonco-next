@@ -89,7 +89,7 @@ export default function TabsNav({ active, onChange }) {
   }, [active]);
 
   return (
-    <nav className={styles.tabsWrap} ref={wrapRef}>
+    <nav className={`${styles.tabsWrap} [-ms-overflow-style:none] [scrollbar-width:none]`} ref={wrapRef}>
       <ul className={styles.tabs}>
         {CATEGORIES.map((label, i) => (
           <li key={label}>

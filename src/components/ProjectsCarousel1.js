@@ -193,8 +193,8 @@ export default function ProjectsCarousel() {
             relative flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory
             px-6 md:px-8 lg:px-10
             [-ms-overflow-style:none] [scrollbar-width:none]
-            [mask-image:linear-gradient(to_right,transparent,black_40px,black_calc(100%-40px),transparent)]
-            [-webkit-mask-image:linear-gradient(to_right,transparent,black_40px,black_calc(100%-40px),transparent)]
+            md:[mask-image:linear-gradient(to_right,transparent,black_40px,black_calc(100%-40px),transparent)]
+            md:[-webkit-mask-image:linear-gradient(to_right,transparent,black_40px,black_calc(100%-40px),transparent)]
           "
           style={{ scrollbarWidth: "none" }}
         >
@@ -202,19 +202,19 @@ export default function ProjectsCarousel() {
             <div
               key={s.id}
               className="
-                basis-[85%] md:basis-[70%] lg:basis-[62%]
+                basis-[100%] md:basis-[70%] lg:basis-[62%]
                 shrink-0 snap-center transition-transform duration-300
               "
             >
               <div
-                className={`h-[300px] md:h-[500px] w-full relative rounded-4xl overflow-hidden shadow
+                className={`h-[300px] md:h-[500px] w-full relative rounded-4xl overflow-hidden shadow bg-black
                   ${i === index ? "scale-100" : "scale-[1] opacity-95"}`}
               >
                 <Image
                   src={s.image}
                   alt={s.title}
                   fill
-                  className="object-cover"
+                  className="object-contain md:object-cover"
                   priority={i === 0}
                 />
               </div>

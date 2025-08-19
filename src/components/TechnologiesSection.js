@@ -11,10 +11,10 @@ import Technologies from "./Technologies";
 import TechnologiesGrid from "./TechnologiesGrid";
 import { useState } from "react";
 import { useContactModal } from "@/app/providers/ContactModalProvider";
+import CtnButtons from "./CtnButtons";
 
 export default function TechnologiesSection() {
-      const { open } = useContactModal();
-    
+
     const categories = ["Mobile", "Front End", "Database", "Backend", "CMS", "Infra & DevOps"];
     const [activeTab, setActiveTab] = useState(0);
 
@@ -39,22 +39,7 @@ export default function TechnologiesSection() {
                     <TabsNav active={activeTab} onChange={setActiveTab} />
                 </div>
                 <TechnologiesGrid category={categories[activeTab]} />
-                <div className="hidden md:flex space-x-2 text-black font-medium my-10">
-                    <Link
-                        href="/contact"
-                        className="text-white border border-primary bg-black px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Talk To Our Expert
-                    </Link>
-                    <Link
-                        href="#"
-            onClick={open}
-                        className="text-black border border-primary bg-white px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Get a Quote
-                    </Link>
-
-                </div>
+                <CtnButtons />
 
             </section>
         </EclipseSection>

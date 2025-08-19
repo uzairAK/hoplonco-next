@@ -16,12 +16,12 @@ const CopyrightSection = () => {
         <img
           src="/HOPLON & CO.svg"
           alt=""
-          className="absolute bottom-30 w-full h-auto z-0 pointer-events-none opacity-5"
+          className="absolute bottom-0 w-full h-auto z-0 pointer-events-none opacity-5"
           style={{ objectFit: 'cover' }}
         />
       <section className="bg-[#D8FF36] flex flex-col items-center items-center justify-center px-6 ">
             <Image className='-mt-0 filter grayscale brightness-0' src={"/logo-main 2.png"} width={300} height={100} alt='logo' />
-            <h2 className='my-2'>
+            {/* <h2 className='my-2'>
                 DISCLAIMER
             </h2>
             <h2 className="text-black text-center w-[920px] font-[300] text-[13px] mb-10">
@@ -32,8 +32,9 @@ const CopyrightSection = () => {
             </h2>
             <h2 className="text-black text-center w-[920px] font-[300] text-[13px] mb-10">
                 Hoplon & Co. is an independent entity and is not affiliated with any third-party brands unless explicitly stated.
-            </h2>
-            <h2 className='w-full text-center border-1 rounded-full p-2 text-white bg-black border-black'>© 2025 Hoplon & Co. All rights reserved.</h2>
+            </h2> */}
+            {/* <h2 className='w-full text-center border-1 rounded-full p-2 text-white bg-black border-black'>© 2025 Hoplon & Co. All rights reserved.</h2> */}
+            <h2 className='my-5 text-center border-1 rounded-full p-2 text-black'>© 2025 Hoplon & Co. All rights reserved.</h2>
             <div className='h-10'></div>
 
         </section>

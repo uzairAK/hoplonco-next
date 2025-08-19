@@ -45,7 +45,7 @@ Row.propTypes = {
 export default function ClientsMarquee({ logos = [], speedSec = 22 }) {
   const track = [...logos, ...logos]; // duplicate for seamless loop
   return (
-    <div className="max-w-[1400px] space-y-6">
+    <div className="max-w-[1400px] space-y-6 mx-auto">
       <Row track={track} speedSec={speedSec} reverse={false} />
       <Row track={track} speedSec={speedSec} reverse />
     </div>

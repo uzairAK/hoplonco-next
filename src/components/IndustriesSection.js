@@ -6,6 +6,7 @@ import { Smile } from "lucide-react";
 import EclipseSection from "./EclipseSection";
 import Column from "./Column";
 import { useContactModal } from "@/app/providers/ContactModalProvider";
+import CtnButtons from "./CtnButtons";
 
 // const col1 = [
 //   { label: "Accounting & Auditing", icon: "🧾" },
@@ -120,7 +121,7 @@ export default function IndustriesSection() {
       const { open } = useContactModal();
     
     return (
-            <section className="bg-transparent flex flex-col justify-center px-6 mt-24 max-w-7xl mx-auto">
+            <section className="bg-transparent flex flex-col justify-center px-6 mt-0 max-w-7xl mx-auto">
                 <div className="my-5 flex flex-col md:flex-row max-w-[1400px]">
                 <div>
                     <div className="my-4">
@@ -134,28 +135,23 @@ export default function IndustriesSection() {
 
                         <Image src={"/statue-2.png"} width={806} height={674} alt="statue" objectFit="contain" />
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-2 md:mt-50 overflow-hidden">
+                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-2 md:mt-50 overflow-hidden mx-auto">
                     <Column items={col1} duration={30} />
-                    <Column items={col2} reverse duration={34} />
-                    <Column items={col3} duration={32} />
+                    {/* Hidden on small, visible from md and up */}
+  <div className="hidden md:block">
+    <Column items={col2} reverse duration={34} />
+  </div>
+  
+  {/* Hidden on small, visible from md and up */}
+  <div className="hidden md:block">
+    <Column items={col3} duration={32} />
+  </div>
                     <Column items={col4} reverse duration={36} />
                 </div>
                 </div>
-                <div className="hidden md:flex space-x-2 text-black font-medium my-10 mx-auto">
-                    <Link
-                        href="/contact"
-                        className="text-white border border-primary bg-black px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Talk To Our Expert
-                    </Link>
-                    <Link
-                        href="#"
-            onClick={open}
-                        className="text-black border border-primary bg-white px-4 py-2 rounded-full text-sm hover:bg-white hover:text-black transition"
-                    >
-                        Get a Quote
-                    </Link>
+                <div className="mx-auto">
 
+                <CtnButtons />
                 </div>
 
             </section>

@@ -18,7 +18,7 @@ const LocationSection = () => {
 
             </div>
             <h1 className="text-white font-[700] text-4xl md:text-7xl max-w-[800px] text-center leading-tight my-6">Your Dream Website, Made Reality</h1>
-            <h2 className="text-[#979595] text-center w-[920px] font-[300] text-[20px] mb-10">
+            <h2 className="text-[#979595] text-center max-w-[800px] font-[300] text-[20px] mb-10">
                 We provide bespoke solutions that bridge the gap between commercial possibilities and creative resolution, while delivering effectiveness for our clients.
             </h2>
             <div className="my-10 max-w-[1200px]">

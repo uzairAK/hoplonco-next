@@ -5,6 +5,7 @@ import Eclipse from "@/components/Eclipse";
 import EclipseHeader from "@/components/EclipseHeader";
 import FloatingButtons from "@/components/FloatingButtons";
 import HeroSection from "@/components/HeroSection";
+import HeroSection2 from "@/components/HeroSection2";
 import RightSideFab from "@/components/ightSideFab";
 import IndustriesSection from "@/components/IndustriesSection";
 import LeadsSection from "@/components/Leads";
@@ -21,7 +22,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <HeroSection />
+      <HeroSection2 />
       {/* <FloatingButtons /> */}
       {/* <RightActionRail
         whatsappNumber="1234567890"
@@ -46,8 +47,8 @@ export default function Home() {
     style={{objectFit: 'cover'}}
   />
 </div> */}
-      <div className="max-w-[2080px] mx-auto -mt-40">
-        <div className="h-60 relative w-full aspect-[16/9]">
+      <div className="max-w-[2080px] mx-auto -mt-30">
+        <div className="h-40 relative w-full aspect-[16/9]">
           <img
             src="/Frame 13.svg"
             alt=""
@@ -80,12 +81,12 @@ export default function Home() {
       </div>
       
       <TechnologiesSection />
-      <div className="relative mt-60">
-        <Image className="absolute -bottom-60" src={"/Isolation_Mode.svg"} height={844} width={2036} alt="Isolation_Mode" />
+      <div className="hidden md:flex relative h-30 md:h-60 mx-auto">
+        <Image className="absolute -bottom-20 md:-bottom-60" src={"/Isolation_Mode.svg"} height={844} width={2036} alt="Isolation_Mode" />
       </div>
       <LeadsSection />
       <OtherServicesSection />
-      <div className="h-1 block bg-white" />
+      {/* <div className="h-1 block bg-white" /> */}
       <IndustriesSection />
       <ProjectsSection />
       <LocationSection />
